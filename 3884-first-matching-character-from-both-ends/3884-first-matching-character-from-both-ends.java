@@ -1,9 +1,10 @@
 class Solution {
     public int firstMatchingIndex(String s) {
-        int n = s.length()-1;
-
-        for(int i=0; i<=n; i++){
-            if(s.charAt(i) == s.charAt(n-i)) return i;
+        int left = 0;
+        int right = s.length();
+        while(left < right){
+            if(s.charAt(left) == s.charAt(right-left-1)) return left;
+            left++;
         }
 
         return -1;
